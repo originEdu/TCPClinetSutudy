@@ -1,4 +1,6 @@
-﻿#include <iostream>
+﻿#define _WINSOCK_DEPRECATED_NO_WARNINGS
+
+#include <iostream>
 #include <WinSock2.h>
 #include <WS2tcpip.h>
 
@@ -20,7 +22,13 @@ int main()
 	SOCKADDR_IN ServerSockAddr;
 	ZeroMemory(&ServerSockAddr, sizeof(ServerSockAddr));
 	ServerSockAddr.sin_family = AF_INET;
-	inet_pton(AF_INET, "127.0.0.1", (PVOID)&ServerSockAddr.sin_addr.s_addr);
+	//도메인으로 ServerIP가지고오기
+	hostent* HostInfo = gethostbyname("localhost");
+	char ServerIP[1024] = { 0, };
+	IN_ADDR Addr;
+	Addr.s_addr = *(ULONG*)*HostInfo->h_addr_list;
+	sprintf_s(ServerIP, "%s", inet_ntoa(Addr));
+	inet_pton(AF_INET, ServerIP, (PVOID)&ServerSockAddr.sin_addr.s_addr);
 	ServerSockAddr.sin_port = htons(31000);
 
 	connect(ServerSocket, (SOCKADDR*)&ServerSockAddr, sizeof(ServerSockAddr));

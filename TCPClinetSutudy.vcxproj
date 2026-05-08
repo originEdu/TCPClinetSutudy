@@ -124,6 +124,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Client.cpp" />
+    <ClCompile Include="Domain.cpp" />
     <ClCompile Include="PacketClient.cpp" />
   </ItemGroup>
   <ItemGroup>
